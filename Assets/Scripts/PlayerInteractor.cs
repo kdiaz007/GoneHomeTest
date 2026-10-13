@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class PlayerInteractor : MonoBehaviour
@@ -8,15 +9,17 @@ public class PlayerInteractor : MonoBehaviour
 
     private void Update()
     {
-        bool didRayCastHit = Physics.Raycast
-            (
-                Camera.main.transform.position, Camera.main.transform.forward, interactDistance
-            );
-        Debug.DrawRay(Camera.main.transform.position, Camera.main.transform.forward * interactDistance, Color.lawnGreen);
+        //"Ctrl" + "." is good, lets you rename a variable you changed the name of
+        Transform cameraTransform = Camera.main.transform;
+        RaycastHit raycastHitInfo;
+        bool didRayCastHit = Physics.Raycast(cameraTransform.position, cameraTransform.forward, out raycastHitInfo, interactDistance);
+            //Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, interactDistance);
+        Debug.DrawRay(cameraTransform.position, cameraTransform.forward * interactDistance, Color.lawnGreen);
 
         if (didRayCastHit)
         {
-
+            string hitObjectName = raycastHitInfo.collider.gameObject.name;
+            Debug.Log("Raycast hit something" + hitObjectName);
         }
 
     }
