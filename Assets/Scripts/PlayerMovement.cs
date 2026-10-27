@@ -4,7 +4,9 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     public float speed = 7.0f;
+    public float sprintSpeedMultipler = 2.0f;
     public InputActionReference moveAction;
+    public InputActionReference sprintAction;
     
     void Start ()
     {
@@ -24,7 +26,7 @@ public class PlayerMovement : MonoBehaviour
 
 
       // 2 Numbers  Name                                 Type
-        Vector2 input = moveAction.action.ReadValue<Vector2>();
+        Vector2 MoveInput = moveAction.action.ReadValue<Vector2>();
         //           These dots above show what the thing before can do.  
 
         Vector3 forward = Camera.main.transform.forward;
@@ -42,9 +44,16 @@ public class PlayerMovement : MonoBehaviour
 
         // Debug.Log("Input: " + input);
         // ^ I should remember debug.log ^
-
-        Vector3 direction = forward * input.y + right * input.x;
-        characterController.SimpleMove(speed * direction);
+        bool isSprinting = sprintAction.action.ReadValue<float>() == 1;
+        float adjustedSpeed = speed;
+        if (isSprinting )
+        {
+            adjustedSpeed *= speed * sprintSpeedMultipler;
+        }
+        Vector3 direction = forward * MoveInput.y + right * MoveInput.x;
+        characterController.SimpleMove(adjustedSpeed * direction);
         //With character controller, there is no need for delta time
+
+        
     }
 }

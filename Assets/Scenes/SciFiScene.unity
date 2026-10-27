@@ -43022,8 +43022,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6c37bea5511560438c855846c4ff547, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 5.5
+  speed: 4.5
+  sprintSpeedMultipler: 0.4
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  sprintAction: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!143 &652701646
 CharacterController:
   m_ObjectHideFlags: 0
