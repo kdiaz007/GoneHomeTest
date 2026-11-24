@@ -19,7 +19,7 @@ public class PlayerInteractor : MonoBehaviour
         if (didRayCastHit)
         {
             string hitObjectName = raycastHitInfo.collider.gameObject.name;
-            Debug.Log("Raycast hit something" + hitObjectName);
+            //Debug.Log("Raycast hit something" + hitObjectName);
         }
 
     }
